@@ -1,0 +1,466 @@
+/* ===== Design tokens: change colors/fonts here and the whole site follows ===== */
+:root {
+    --bg: #080c12;
+    --surface: #0f1620;
+    --surface-2: #151f2c;
+    --line: #223040;
+    --text: #e8eef6;
+    --muted: #9db0c5;
+    --accent: #3b9cff;
+    --accent-dark: #06213d;
+    --radius: 10px;
+    --font-heading: Georgia, "Times New Roman", serif;
+    --font-body: "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+}
+
+a { color: var(--accent); }
+img { max-width: 100%; }
+
+a:focus-visible, button:focus-visible, input:focus-visible,
+textarea:focus-visible, .abeni_menu_toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* ===== Header ===== */
+.abeni_header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px max(24px, 7%);
+    background: rgba(8, 12, 18, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+}
+
+.abeni_logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text);
+    font-family: var(--font-heading);
+    font-size: 26px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.abeni_logo img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent);
+}
+
+.abeni_navigation_list {
+    display: flex;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.abeni_navigation_list a {
+    display: block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 16px;
+    text-decoration: none;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.abeni_navigation_list a:hover {
+    color: var(--text);
+    background: var(--surface-2);
+}
+
+.abeni_menu_checkbox {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+}
+
+.abeni_menu_toggle { display: none; padding: 8px; cursor: pointer; }
+
+.abeni_menu_toggle span {
+    display: block;
+    width: 26px;
+    height: 3px;
+    margin: 5px 0;
+    border-radius: 2px;
+    background: var(--accent);
+}
+
+.abeni_menu_checkbox:focus-visible + .abeni_menu_toggle {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* ===== Shared section layout ===== */
+.abeni_section {
+    width: 86%;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 90px 0 20px;
+}
+
+.abeni_section_heading { margin-bottom: 44px; max-width: 620px; }
+
+.abeni_section_heading h2 {
+    margin: 0 0 12px;
+    font-family: var(--font-heading);
+    font-size: 44px;
+    line-height: 1.15;
+}
+
+.abeni_section_heading p { margin: 0; color: var(--muted); font-size: 18px; }
+
+.abeni_blue_line {
+    width: 64px;
+    height: 4px;
+    margin-bottom: 18px;
+    border-radius: 2px;
+    background: var(--accent);
+}
+
+/* ===== Buttons ===== */
+.abeni_button {
+    display: inline-block;
+    padding: 14px 32px;
+    border: 2px solid var(--accent);
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-dark);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.abeni_button:hover { background: #fff; border-color: #fff; }
+
+.abeni_button_outline { background: transparent; color: var(--accent); }
+.abeni_button_outline:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-dark); }
+
+/* ===== Home ===== */
+.abeni_home_container {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    align-items: center;
+    gap: 60px;
+    width: 86%;
+    max-width: 1150px;
+    min-height: calc(100vh - 72px);
+    margin: 0 auto;
+    padding: 50px 0;
+}
+
+.abeni_greeting { margin: 0 0 6px; color: var(--accent); font-size: 20px; font-weight: bold; }
+
+.abeni_name {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(64px, 9vw, 112px);
+    line-height: 1;
+}
+
+.abeni_profession { margin: 14px 0 0; color: var(--muted); font-size: 24px; font-weight: normal; }
+
+.abeni_intro_text { max-width: 520px; margin: 0 0 34px; color: var(--text); font-size: 19px; }
+
+.abeni_button_group { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.abeni_profile_container {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 360px);
+    aspect-ratio: 1 / 1;
+}
+
+.abeni_profile_container::before {
+    content: "";
+    position: absolute;
+    inset: 16px -16px -16px 16px;
+    border: 2px solid var(--accent);
+    border-radius: var(--radius);
+}
+
+.abeni_profile_image {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+/* ===== About ===== */
+.abeni_about_content {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
+}
+
+.abeni_about_text h3 { margin: 0 0 18px; font-family: var(--font-heading); font-size: 28px; }
+.abeni_about_text p { margin: 0 0 18px; color: var(--muted); font-size: 18px; max-width: 60ch; }
+
+.abeni_about_interests h3 { margin: 0 0 18px; font-size: 20px; }
+
+.abeni_interest_box { padding: 4px 0 4px 20px; margin-bottom: 22px; border-left: 3px solid var(--accent); }
+.abeni_interest_box h4 { margin: 0 0 4px; font-size: 18px; }
+.abeni_interest_box p { margin: 0; color: var(--muted); font-size: 16px; }
+
+/* ===== Skills ===== */
+.abeni_skills_content { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+
+.abeni_skill_group {
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.abeni_skill_group h3 { margin: 0 0 6px; font-size: 20px; }
+.abeni_skill_group > p { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
+
+.abeni_chip_list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+
+.abeni_chip_list li {
+    padding: 6px 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--text);
+    font-size: 14px;
+}
+
+/* ===== How I work ===== */
+.abeni_process_list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+
+.abeni_process_list li { padding-top: 18px; border-top: 2px solid var(--line); counter-increment: step; }
+.abeni_process_list li::before { content: "0" counter(step); display: block; margin-bottom: 8px; color: var(--accent); font-family: var(--font-heading); font-size: 22px; }
+.abeni_process_list h3 { margin: 0 0 6px; font-size: 18px; }
+.abeni_process_list p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* ===== Projects ===== */
+.abeni_projects_content { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+
+.abeni_project_card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition: border-color 0.2s;
+}
+
+.abeni_project_card:hover { border-color: var(--accent); }
+
+.abeni_project_image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: linear-gradient(135deg, #12263d, #0b1420);
+    border-bottom: 1px solid var(--line);
+}
+
+.abeni_project_image_placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: var(--accent);
+    font-family: var(--font-heading);
+    font-size: 24px;
+    text-align: center;
+}
+
+.abeni_project_body { display: flex; flex: 1; flex-direction: column; padding: 24px; }
+.abeni_project_body h3 { margin: 0 0 8px; font-family: var(--font-heading); font-size: 24px; }
+.abeni_project_body p { margin: 0 0 18px; color: var(--muted); font-size: 16px; }
+
+.abeni_project_tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
+
+.abeni_project_tags li {
+    padding: 4px 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.abeni_project_links { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: auto; font-size: 15px; font-weight: bold; }
+.abeni_project_links a { text-decoration: none; }
+.abeni_project_links a:hover { text-decoration: underline; }
+
+/* ===== Contact ===== */
+.abeni_contact_content { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 60px; align-items: start; }
+
+.abeni_contact_information h3,
+.abeni_contact_form h3 { margin: 0 0 16px; font-family: var(--font-heading); font-size: 26px; }
+
+.abeni_contact_information > p { margin: 0 0 28px; color: var(--muted); font-size: 18px; }
+
+.abeni_contact_detail { margin-bottom: 20px; }
+.abeni_contact_detail h4 { margin: 0 0 2px; color: var(--muted); font-size: 15px; font-weight: normal; }
+.abeni_contact_detail p { margin: 0; font-size: 18px; }
+.abeni_contact_detail a { color: var(--text); }
+.abeni_contact_detail a:hover { color: var(--accent); }
+
+.abeni_contact_form {
+    padding: 32px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.abeni_contact_form label { display: block; margin-bottom: 6px; font-size: 15px; }
+
+.abeni_contact_form input,
+.abeni_contact_form textarea {
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 12px 14px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.abeni_contact_form input:focus,
+.abeni_contact_form textarea:focus { border-color: var(--accent); }
+
+.abeni_contact_form textarea { resize: vertical; }
+
+/* ===== Footer ===== */
+.abeni_footer {
+    margin-top: 90px;
+    padding: 28px 7%;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+    .abeni_menu_toggle { display: block; }
+
+    .abeni_navigation {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 12px 7% 20px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+    }
+
+    .abeni_menu_checkbox:checked ~ .abeni_navigation { display: block; }
+    .abeni_navigation_list { flex-direction: column; }
+    .abeni_navigation_list a { text-align: center; }
+
+    .abeni_home_container { grid-template-columns: 1fr; gap: 50px; min-height: 0; padding: 60px 0 20px; }
+    .abeni_profile_container { order: -1; width: 260px; }
+    .abeni_section { padding-top: 70px; }
+    .abeni_section_heading h2 { font-size: 36px; }
+    .abeni_about_content,
+    .abeni_contact_content { grid-template-columns: 1fr; gap: 40px; }
+    .abeni_skills_content { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+    .abeni_skills_content,
+    .abeni_projects_content { grid-template-columns: 1fr; }
+    .abeni_profession { font-size: 20px; }
+    .abeni_contact_form { padding: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+}
+
+/* ===== Professional additions ===== */
+.abeni_status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 22px;
+    padding: 6px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.abeni_status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #3ddc97; }
+
+.abeni_tech_strip { margin-top: 36px; }
+.abeni_tech_strip p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+
+.abeni_project_type { margin: 0 0 6px; color: var(--accent); font-size: 14px; font-weight: bold; }
+
+.abeni_footer_links { display: flex; justify-content: center; gap: 24px; margin: 0 0 12px; padding: 0; list-style: none; }
+.abeni_footer_links a { color: var(--muted); text-decoration: none; }
+.abeni_footer_links a:hover { color: var(--accent); }
+
+@media (max-width: 900px) {
+    .abeni_process_list { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+    .abeni_process_list { grid-template-columns: 1fr; }
+}
+
+/* ===== Polish: active nav, skip link ===== */
+.abeni_navigation_list a.abeni_active_link { color: var(--accent-dark); background: var(--accent); }
+
+.abeni_skip_link {
+    position: absolute;
+    top: -60px;
+    left: 16px;
+    z-index: 20;
+    padding: 10px 18px;
+    background: var(--accent);
+    color: var(--accent-dark);
+    font-weight: bold;
+    border-radius: 6px;
+}
+.abeni_skip_link:focus { top: 12px; }
